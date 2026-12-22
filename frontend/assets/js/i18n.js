@@ -1,0 +1,60 @@
+// Bilingual English (en) & Kannada (kn) dictionary for CityConnect AI
+window.CC_I18N = {
+  en: {
+    brand_tagline: "Your Smart City. Your AI Assistant.",
+    nav_dashboard: "Smart City Dashboard",
+    nav_bus: "Live Bus Tracking",
+    nav_stop_alerts: "Person Stop Alerts",
+    nav_ambulance: "Ambulance Tracking",
+    nav_sos: "Emergency SOS",
+    nav_blind: "Blind Assistance",
+    nav_voice_nav: "Voice Navigation",
+    nav_hospitals: "Nearby Hospitals",
+    nav_chat: "AI City Assistant",
+    nav_services: "Government Services",
+    nav_reports: "Civic Reports",
+    nav_driver: "Driver Dashboard",
+    nav_admin: "Admin Dashboard",
+    nav_profile: "User Profile",
+    nav_settings: "Settings & A11y",
+    nav_login: "Login / Register",
+    nav_logout: "Sign Out",
+    gps_detect: "Detect My GPS",
+    gps_ready: "GPS Active",
+    gps_waiting: "GPS Not Shared",
+    sos_quick: "Emergency SOS (112 / 108)",
+    safety_no_fake_amb: "Verified Dispatch Only: Ambulance status shows Confirmed only after an authorized driver or dispatcher accepts.",
+    safety_blind_disclaimer: "Safety Notice: Ordinary GPS cannot detect potholes, curbs, vehicles, or traffic signals. Always use marked crossings and audible signals.",
+  },
+  kn: {
+    brand_tagline: "ನಿಮ್ಮ ಸ್ಮಾರ್ಟ್ ಸಿಟಿ. ನಿಮ್ಮ AI ಸಹಾಯಕ.",
+    nav_dashboard: "ಸ್ಮಾರ್ಟ್ ಸಿಟಿ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+    nav_bus: "ಲೈವ್ ಬಸ್ ಟ್ರ್ಯಾಕಿಂಗ್",
+    nav_stop_alerts: "ನಿಲ್ದಾಣ ಎಚ್ಚರಿಕೆ ವ್ಯವಸ್ಥೆ",
+    nav_ambulance: "ಆಂಬ್ಯುಲೆನ್ಸ್ ಟ್ರ್ಯಾಕಿಂಗ್",
+    nav_sos: "ತುರ್ತು SOS",
+    nav_blind: "ದೃಷ್ಟಿ ವಿಕಲಚೇತನರ ಸಹಾಯ",
+    nav_voice_nav: "ಧ್ವನಿ ಮಾರ್ಗದರ್ಶನ",
+    nav_hospitals: "ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆಗಳು",
+    nav_chat: "AI ನಗರ ಸಹಾಯಕ",
+    nav_services: "ಸರ್ಕಾರಿ ಸೇವೆಗಳು",
+    nav_reports: "ನಾಗರಿಕ ದೂರುಗಳು",
+    nav_driver: "ಚಾಲಕರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+    nav_admin: "ನಿರ್ವಾಹಕ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+    nav_profile: "ಬಳಕೆದಾರರ ಪ್ರೊಫೈಲ್",
+    nav_settings: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+    nav_login: "ಲಾಗಿನ್ / ನೋಂದಣಿ",
+    nav_logout: "ಲಾಗ್ ಔಟ್",
+    gps_detect: "ನನ್ನ GPS ಪತ್ತೆ ಮಾಡಿ",
+    gps_ready: "GPS ಸಕ್ರಿಯವಾಗಿದೆ",
+    gps_waiting: "GPS ಹಂಚಲಾಗಿಲ್ಲ",
+    sos_quick: "ತುರ್ತು SOS (112 / 108)",
+    safety_no_fake_amb: "ಪರಿಶೀಲಿಸಿದ ರವಾನೆ ಮಾತ್ರ: ಅಧಿಕೃತ ಚಾಲಕರು ಅಥವಾ ರವಾನೆದಾರರು ಒಪ್ಪಿಕೊಂಡ ನಂತರವೇ ಆಂಬ್ಯುಲೆನ್ಸ್ ದೃಢೀಕರಿಸಲಾಗುತ್ತದೆ.",
+    safety_blind_disclaimer: "ಸುರಕ್ಷತಾ ಸೂಚನೆ: ಸಾಮಾನ್ಯ GPS ಗುಂಡಿಗಳು, ವಾಹನಗಳು ಅಥವಾ ಟ್ರಾಫಿಕ್ ಸಿಗ್ನಲ್‌ಗಳನ್ನು ಪತ್ತೆಹಚ್ಚಲು ಸಾಧ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ಸುರಕ್ಷಿತವಾಗಿ ರಸ್ತೆ ದಾಟಿ.",
+  }
+};
+
+window.t = function(key) {
+  const lang = localStorage.getItem("cc_lang") || "en";
+  return (window.CC_I18N[lang] && window.CC_I18N[lang][key]) || window.CC_I18N.en[key] || key;
+};

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Navigation — CityConnect AI</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="ccSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="ccTopbar"></header>
+      <main class="page-content">
+        <div class="alert alert-warning" role="region" aria-label="Pedestrian Safety Notice">
+          <strong>Pedestrian Safety:</strong> Walking directions rely on map data and GPS. GPS cannot detect curbs, potholes, wet surfaces, stairs, or moving vehicles. Always use marked pedestrian crossings.
+        </div>
+
+        <section class="card">
+          <form id="voiceNavForm" class="grid-3" style="align-items:end;">
+            <div class="field" style="margin:0; grid-column:span 2;">
+              <label for="voiceDestInput">Destination (Speak or Type)</label>
+              <input id="voiceDestInput" class="input" required placeholder="e.g. Victoria Hospital or Kempegowda Bus Station" />
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn" id="voiceDictateDestBtn">🎙️ Speak</button>
+              <button type="submit" class="btn btn-primary" style="flex:1;">Start Voice Nav</button>
+            </div>
+          </form>
+
+          <div id="navSpokenBanner" class="alert" role="status" aria-live="assertive" style="margin-top:14px; font-size:1.12rem;">
+            Ready for walking navigation. Enter or speak a destination.
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+            <button class="btn btn-sm" id="navPrevStepBtn">⬅ Previous Step</button>
+            <button class="btn btn-sm btn-primary" id="navNextStepBtn">Next Step ➡</button>
+            <button class="btn btn-sm" id="navRepeatBtn">🔁 Repeat Direction</button>
+            <button class="btn btn-sm btn-danger" id="navStopBtn">⏹ Stop Navigation</button>
+          </div>
+        </section>
+
+        <section class="grid-split">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:10px;">Walking Route Map</h2>
+            <div class="map-box" id="voiceNavMap"></div>
+            <div class="map-status-bar">
+              <span id="voiceNavMapStatus">Loading map...</span>
+              <span id="voiceNavGpsWatch">GPS Watch: Idle</span>
+            </div>
+          </div>
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:10px;">Route Steps &amp; Distances</h2>
+            <div id="voiceNavStepsList" class="muted">No active route yet.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/map-bridge.js"></script>
+  <script src="/assets/js/voice-engine.js"></script>
+  <script src="/assets/js/pages/voice-navigation.js"></script>
+</body>
+</html>

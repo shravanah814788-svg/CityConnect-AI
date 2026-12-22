@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blind Assistance — CityConnect AI</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="ccSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="ccTopbar"></header>
+      <main class="page-content">
+        <section class="alert alert-warning" role="region" aria-label="Navigation Safety Warning">
+          <strong>Important Accessibility &amp; Safety Notice:</strong> Ordinary GPS cannot detect potholes, curbs, stairs, moving vehicles, or traffic signals. Never step into a road based solely on GPS directions—always verify traffic and use marked pedestrian crossings or audible signals.
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title" style="font-size:1.45rem;">🦯 Voice-First Blind Assistance</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="/stop-alerts.html" class="btn btn-sm btn-primary">🔔 Stop Alert Mode</a>
+              <button class="btn btn-sm" id="blindContrastBtn">High Contrast Mode</button>
+              <button class="btn btn-sm" id="blindLargeTextBtn">Large Text</button>
+              <button class="btn btn-sm" id="blindLangBtn">Switch EN / ಕನ್ನಡ</button>
+            </div>
+          </div>
+
+          <div id="blindLiveRegion" class="alert" role="status" aria-live="assertive" style="font-size:1.15rem; min-height:74px; margin-bottom:16px;">
+            Tap "Speak Command" or press a large action button below.
+          </div>
+
+          <div class="grid-2" style="gap:16px;">
+            <button class="btn btn-primary btn-xl" id="speakCommandBtn" aria-label="Speak a voice command in English or Kannada">
+              🎙️ Speak Command (EN / ಕನ್ನಡ)
+            </button>
+            <button class="btn btn-danger btn-xl" id="blindSosBtn" aria-label="One-Touch Emergency SOS and Share Location">
+              🚨 One-Touch Emergency SOS
+            </button>
+          </div>
+
+          <form id="blindTypedCommandForm" style="display:flex; gap:10px; margin-top:16px;">
+            <label for="blindTextCmd" class="sr-only">Type or speak a command</label>
+            <input id="blindTextCmd" class="input" placeholder='Try: "Where am I?", "Find the nearest bus stop", "Take me to the railway station"' />
+            <button class="btn btn-primary" type="submit">Run</button>
+          </form>
+        </section>
+
+        <section class="grid-3">
+          <button class="btn btn-xl" id="cmdWhereAmI">📍 Where am I?</button>
+          <button class="btn btn-xl" id="cmdNearestStop">🚌 Nearest Bus Stop</button>
+          <button class="btn btn-xl" id="cmdNearestHospital">🏥 Nearest Hospital</button>
+          <button class="btn btn-xl" id="cmdRailwayNav">🚆 Take Me to Railway Station</button>
+          <button class="btn btn-xl" id="cmdRepeat">🔁 Repeat Direction</button>
+          <button class="btn btn-xl btn-warning" id="cmdShareTrusted">🤝 Share Live GPS with Trusted Contact</button>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Turn-by-Turn Spoken Navigation</h2>
+            <a href="/voice-navigation.html" class="btn btn-primary btn-sm">Open Full Navigation Screen →</a>
+          </div>
+          <div id="blindRouteSteps" class="muted">Select a destination or speak a navigation command to hear walking guidance.</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/map-bridge.js"></script>
+  <script src="/assets/js/voice-engine.js"></script>
+  <script src="/assets/js/pages/blind-assistance.js"></script>
+</body>
+</html>

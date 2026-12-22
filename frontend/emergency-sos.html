@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency SOS — CityConnect AI</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="ccSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="ccTopbar"></header>
+      <main class="page-content">
+        <section class="card" style="border-color:rgba(239,68,68,0.5);">
+          <h2 class="card-title" style="color:#fca5a5; font-size:1.45rem;">🚨 One-Touch Emergency SOS &amp; Verified Helplines</h2>
+          <p class="muted">
+            In a medical, fire, or safety emergency, call official national emergency numbers directly. If you are signed in, you can also trigger an explicit opt-in SOS alert that shares your GPS coordinates with verified responders and lists your trusted contacts.
+          </p>
+
+          <div class="grid-4" id="helplinesGrid" style="margin-top:16px;"></div>
+
+          <div style="margin-top:20px; display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-danger btn-xl" id="triggerSosBtn">🆘 Trigger Opt-In SOS &amp; Share Live GPS</button>
+            <a href="/ambulance-tracking.html" class="btn btn-xl">🚑 Track Ambulance Request</a>
+          </div>
+          <div id="sosResultBox" class="alert" style="display:none; margin-top:16px;"></div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <h2 class="card-title">My Trusted Emergency Contacts</h2>
+            <p class="muted">Manage contacts in your <a href="/profile.html" style="color:var(--primary); font-weight:700;">Profile</a> so SOS can surface quick-call links immediately.</p>
+            <div id="sosTrustedContacts" class="muted">Sign in to load your trusted contacts.</div>
+          </div>
+          <div class="card">
+            <h2 class="card-title">Opt-In Live SOS Location Session</h2>
+            <p class="muted">Live location sharing is never hidden. When active, a green banner appears across the app and you can stop sharing anytime.</p>
+            <div id="sosLocationPreview" class="muted">GPS location will only be captured when you press the SOS button.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/map-bridge.js"></script>
+  <script src="/assets/js/pages/emergency-sos.js"></script>
+</body>
+</html>

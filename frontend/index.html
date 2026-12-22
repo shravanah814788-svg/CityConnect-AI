@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CityConnect AI — Smart Mobility, Emergency & Blind Assistance</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar" style="padding:16px 32px;">
+    <a href="/index.html" class="brand" style="border:none; margin:0; padding:0;">
+      <div class="brand-badge">CC</div>
+      <div>
+        <div class="brand-title">CityConnect AI</div>
+        <div class="brand-sub" data-i18n="brand_tagline">Your Smart City. Your AI Assistant.</div>
+      </div>
+    </a>
+    <div class="topbar-right">
+      <button class="btn btn-sm" id="landingLangBtn">🌐 EN / ಕನ್ನಡ</button>
+      <button class="btn btn-sm" id="landingThemeBtn">🌙 / ☀️</button>
+      <a href="/emergency-sos.html" class="btn btn-danger btn-sm">🚨 SOS 112</a>
+      <a href="/login.html" class="btn btn-sm">Sign In</a>
+      <a href="/register.html" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+  </header>
+
+  <main class="page-content" style="max-width:1280px; padding-top:36px;">
+    <section class="card" style="padding:36px; display:grid; grid-template-columns:1.25fr 1fr; gap:28px; align-items:center;">
+      <div>
+        <span class="badge" style="margin-bottom:14px;">Smart Mobility • Verified EMS • Blind Voice Navigation • Gemini AI</span>
+        <h1 style="font-size:2.4rem; line-height:1.15; margin:0 0 14px; font-weight:800;">
+          CityConnect AI — Built for Everyday Commuters, Emergencies &amp; Visually Impaired Citizens
+        </h1>
+        <p class="muted" style="font-size:1.03rem; margin:0 0 22px;">
+          Track live driver-authorized public buses, request verified emergency ambulance assistance with transparent confirmation, navigate hands-free in English &amp; Kannada, and chat with a truthful Gemini-powered Smart City assistant.
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="/dashboard.html" class="btn btn-primary">Open Smart City Dashboard</a>
+          <a href="/blind-assistance.html" class="btn btn-warning">🦯 Blind Voice Assistance</a>
+          <a href="/bus-tracking.html" class="btn">🚌 Live Bus Tracking</a>
+          <a href="/ambulance-tracking.html" class="btn btn-danger">🚑 Ambulance Assistance</a>
+        </div>
+      </div>
+      <div class="grid-2" style="gap:14px;">
+        <div class="stat-card">
+          <div style="font-size:1.5rem">🚌</div>
+          <strong>Live Bus GPS</strong>
+          <span class="muted">Authorized driver GPS feeds, route stops, ETA &amp; favourite stop alerts.</span>
+        </div>
+        <div class="stat-card">
+          <div style="font-size:1.5rem">🚑</div>
+          <strong>Verified EMS Dispatch</strong>
+          <span class="muted">Never fakes dispatch—confirmed only when an authorized driver accepts.</span>
+        </div>
+        <div class="stat-card">
+          <div style="font-size:1.5rem">🎙️</div>
+          <strong>English &amp; ಕನ್ನಡ Voice</strong>
+          <span class="muted">High-contrast, screen-reader friendly spoken turn-by-turn navigation &amp; SOS.</span>
+        </div>
+        <div class="stat-card">
+          <div style="font-size:1.5rem">🤖</div>
+          <strong>Gemini AI Assistant</strong>
+          <span class="muted">Grounded in real city routes, nearby hospitals, gov portals &amp; helplines.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <div class="card">
+        <h2 class="card-title">5 Role-Based Portals</h2>
+        <p class="muted">Dedicated access controls for <strong>Passengers</strong>, <strong>Bus Drivers</strong>, <strong>Ambulance Drivers</strong>, <strong>Visually Impaired Users</strong>, and <strong>Administrators</strong>.</p>
+        <a href="/register.html" class="btn btn-sm btn-primary">Create Account</a>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Opt-In Privacy &amp; Consent</h2>
+        <p class="muted">Location sharing is always explicit and visibly shown at the top of the screen with one-click stop control. Emergency GPS is never exposed publicly.</p>
+        <a href="/settings.html" class="btn btn-sm">Privacy &amp; Accessibility</a>
+      </div>
+      <div class="card">
+        <h2 class="card-title">City Services &amp; Civic Reports</h2>
+        <p class="muted">Access verified government portal guides, nearby hospitals &amp; transit stops on Google Maps / OpenStreetMap, and track civic issue reports.</p>
+        <a href="/services.html" class="btn btn-sm">Explore Services</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script>
+    window.CC.applyDOMPrefs();
+    document.getElementById("landingLangBtn").onclick = () => {
+      const next = (localStorage.getItem("cc_lang") || "en") === "en" ? "kn" : "en";
+      localStorage.setItem("cc_lang", next);
+      location.reload();
+    };
+    document.getElementById("landingThemeBtn").onclick = () => {
+      const next = (localStorage.getItem("cc_theme") || "dark") === "dark" ? "light" : "dark";
+      localStorage.setItem("cc_theme", next);
+      window.CC.applyDOMPrefs();
+    };
+  </script>
+</body>
+</html>

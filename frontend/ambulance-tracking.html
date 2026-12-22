@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Ambulance Tracking — CityConnect AI</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="ccSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="ccTopbar"></header>
+      <main class="page-content">
+        <div class="alert alert-danger" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <div>
+            <strong>Emergency Fallback &amp; Verified Dispatch Rule:</strong> CityConnect AI <em>never</em> pretends an ambulance is dispatched unless an authorized driver or dispatcher confirms it. For life-threatening emergencies, call official emergency services immediately.
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href="tel:112" class="btn btn-danger btn-sm">📞 Call 112</a>
+            <a href="tel:108" class="btn btn-danger btn-sm">📞 Call 108 Ambulance</a>
+          </div>
+        </div>
+
+        <section class="grid-split">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Request Verified Ambulance</h2>
+              <button class="btn btn-sm btn-primary" id="ambDetectGpsBtn">📍 Use Current GPS</button>
+            </div>
+
+            <form id="ambRequestForm">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="pickupLat">Pickup Latitude</label>
+                  <input id="pickupLat" type="number" step="any" class="input" required placeholder="Detect GPS or enter latitude" />
+                </div>
+                <div class="field">
+                  <label for="pickupLng">Pickup Longitude</label>
+                  <input id="pickupLng" type="number" step="any" class="input" required placeholder="Detect GPS or enter longitude" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="manualAddressInput">Or Search Manual Location</label>
+                <div style="display:flex; gap:8px;">
+                  <input id="manualAddressInput" class="input" placeholder="e.g. Victoria Hospital, Bengaluru" />
+                  <button type="button" class="btn" id="geocodeBtn">Lookup</button>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="emergencyType">Emergency Type</label>
+                  <select id="emergencyType" class="input">
+                    <option value="medical">Medical Emergency</option>
+                    <option value="accident">Road Accident / Trauma</option>
+                    <option value="cardiac">Cardiac / Breathing Distress</option>
+                    <option value="maternity">Maternity Emergency</option>
+                    <option value="other">Other Urgent Assistance</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="preferredAmbSelect">Preferred Verified Ambulance (Optional)</label>
+                  <select id="preferredAmbSelect" class="input">
+                    <option value="">Any available verified ambulance</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="ambNotes">Patient / Landmark Notes</label>
+                <textarea id="ambNotes" class="input" placeholder="Floor, landmark, patient condition..."></textarea>
+              </div>
+              <label style="display:flex; gap:8px; align-items:flex-start; margin-bottom:14px; font-size:0.9rem;">
+                <input type="checkbox" id="ambConsentCheck" checked required />
+                <span>I consent to share my emergency pickup GPS coordinates with the authorized ambulance driver and dispatch team.</span>
+              </label>
+              <button type="submit" class="btn btn-danger btn-xl" style="width:100%;" id="submitAmbBtn">🚑 Request Ambulance Assistance</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Live Ambulance &amp; Pickup Map</h2>
+              <span class="badge" id="ambConfirmBadge">No Active Request</span>
+            </div>
+            <div class="map-box" id="ambMap"></div>
+            <div class="map-status-bar">
+              <span id="ambMapStatus">Loading map...</span>
+              <span id="ambEtaInfo"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">My Emergency Requests</h2>
+              <button class="btn btn-sm" id="refreshMyReqsBtn">↻ Refresh</button>
+            </div>
+            <div id="myEmergenciesList" class="muted">Sign in to view your emergency request status and live tracking.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Verified Ambulance Units</h2>
+            </div>
+            <div id="availableAmbList" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/map-bridge.js"></script>
+  <script src="/assets/js/pages/ambulance-tracking.js"></script>
+</body>
+</html>

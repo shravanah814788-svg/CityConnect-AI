@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Problem Reports — CityConnect AI</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="ccSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="ccTopbar"></header>
+      <main class="page-content">
+        <div class="alert">
+          <strong>Application-Managed Tracking:</strong> Submitted civic reports are stored and tracked by CityConnect administrators (statuses: <em>Submitted</em>, <em>In Progress</em>, <em>Resolved</em>). CityConnect does not falsely claim automatic delivery to external municipal departments unless directly integrated.
+        </div>
+
+        <section class="grid-split">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:12px;">Report a Civic Problem</h2>
+            <form id="civicReportForm">
+              <div class="field">
+                <label for="repCategory">Problem Category</label>
+                <select id="repCategory" class="input">
+                  <option value="Road Damage">Road Damage / Pothole</option>
+                  <option value="Garbage Problem">Garbage / Sanitation Issue</option>
+                  <option value="Water Leakage">Water Leakage</option>
+                  <option value="Streetlight Problem">Streetlight Outage</option>
+                  <option value="Drainage Issue">Drainage / Flooding</option>
+                  <option value="Other">Other Public Issue</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="repLocation">Location / Landmark</label>
+                <div style="display:flex; gap:8px;">
+                  <input id="repLocation" class="input" required placeholder="Street name or landmark" />
+                  <button type="button" class="btn" id="repGpsBtn">📍 GPS</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="repDesc">Problem Description</label>
+                <textarea id="repDesc" class="input" required minlength="5" placeholder="Describe the issue clearly..."></textarea>
+              </div>
+              <div class="field">
+                <label for="repPhoto">Optional Photo (JPG, PNG, WEBP, max 5MB)</label>
+                <input id="repPhoto" type="file" accept=".jpg,.jpeg,.png,.webp" class="input" />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;" id="submitReportBtn">Submit Report</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:12px;">My Submitted Reports</h2>
+            <div id="myReportsList" class="muted">Sign in to view and track your submitted reports.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/map-bridge.js"></script>
+  <script src="/assets/js/pages/reports.js"></script>
+</body>
+</html>

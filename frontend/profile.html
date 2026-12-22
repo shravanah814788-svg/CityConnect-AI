@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Profile — CityConnect AI</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="ccSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="ccTopbar"></header>
+      <main class="page-content">
+        <section class="grid-2">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:12px;">Profile Details</h2>
+            <form id="profileForm">
+              <div class="field">
+                <label for="profName">Full Name</label>
+                <input id="profName" class="input" required />
+              </div>
+              <div class="field">
+                <label for="profEmail">Email</label>
+                <input id="profEmail" class="input" disabled />
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="profPhone">Phone</label>
+                  <input id="profPhone" class="input" />
+                </div>
+                <div class="field">
+                  <label for="profLang">Preferred Language</label>
+                  <select id="profLang" class="input">
+                    <option value="en">English</option>
+                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:12px;">Trusted Emergency Contacts</h2>
+            <form id="trustedContactForm" class="grid-2" style="align-items:end;">
+              <div class="field" style="margin:0;">
+                <label for="tcName">Contact Name</label>
+                <input id="tcName" class="input" required placeholder="Name" />
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="tcPhone">Phone</label>
+                <input id="tcPhone" class="input" required placeholder="+91 98XXXXXXXX" />
+              </div>
+              <div class="field" style="margin:0;">
+                <label for="tcRel">Relationship</label>
+                <input id="tcRel" class="input" value="Family" />
+              </div>
+              <button type="submit" class="btn btn-primary">+ Add Trusted Contact</button>
+            </form>
+            <div id="trustedContactsList" style="margin-top:14px;"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title" style="margin-bottom:10px;">Recent Notifications</h2>
+          <div id="profileNotifications" class="muted">Loading notifications...</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/pages/profile.js"></script>
+</body>
+</html>

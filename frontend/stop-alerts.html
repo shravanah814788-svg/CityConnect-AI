@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Person Stop Alert System — CityConnect AI</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="ccSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="ccTopbar"></header>
+      <main class="page-content">
+        <div class="alert" role="region" aria-label="Stop Alert Privacy & Reliability Notice">
+          <strong>Opt-In Smart Person Stop Alert System:</strong> Tracks your GPS only after your explicit consent, alerts you with English/ಕನ್ನಡ voice &amp; notifications at configurable distances (1 km, 500 m, 100 m, Arrival), prevents duplicate alerts, and stops automatically when your journey ends.
+        </div>
+
+        <!-- Live Status & Voice Controls -->
+        <section class="card" id="stopAlertLiveCard">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" style="font-size:1.3rem;">🔔 Active Journey &amp; Voice Controls</h2>
+              <span class="muted" id="saNetStatus">Online • Real-time GPS Standby</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-sm" id="saEnableNotifBtn">🔔 Enable Notifications</button>
+              <button class="btn btn-sm" id="saMuteBtn">🔊 Voice Active</button>
+              <button class="btn btn-sm btn-primary" id="saRepeatBtn">🔁 Repeat Announcement</button>
+              <a href="/emergency-sos.html" class="btn btn-sm btn-danger">🚨 Emergency SOS</a>
+            </div>
+          </div>
+
+          <div id="saLiveRegion" class="alert" role="status" aria-live="assertive" style="font-size:1.1rem; margin-bottom:14px;">
+            Select a destination or bus stop below and press "Start Stop Alert Journey".
+          </div>
+
+          <div class="grid-4" style="gap:12px;">
+            <div class="stat-card">
+              <span class="muted">Your Distance to Stop</span>
+              <span class="stat-value" id="saUserDist">--</span>
+              <span class="muted" id="saUserGpsState">GPS waiting</span>
+            </div>
+            <div class="stat-card">
+              <span class="muted">Bus Distance to Stop</span>
+              <span class="stat-value" id="saBusDist">--</span>
+              <span class="muted" id="saBusState">Bus Passenger Mode</span>
+            </div>
+            <div class="stat-card">
+              <span class="muted">Estimated Arrival</span>
+              <span class="stat-value" id="saEta">--</span>
+              <span class="muted" id="saJourneyStatus">Inactive</span>
+            </div>
+            <div class="stat-card">
+              <span class="muted">Triggered Stages</span>
+              <span class="stat-value" style="font-size:1.1rem;" id="saStages">None</span>
+              <span class="muted">Deduplicated per stage</span>
+            </div>
+          </div>
+
+          <div id="saBlindBigControls" style="display:none; margin-top:16px;" class="grid-3">
+            <button class="btn btn-xl btn-primary" id="saBlindRepeatBig">🔁 Repeat Last Announcement</button>
+            <button class="btn btn-xl btn-warning" id="saBlindMuteBig">🔊 Mute / Unmute Voice</button>
+            <button class="btn btn-xl btn-danger" id="saBlindSosBig">🚨 One-Touch Emergency SOS</button>
+          </div>
+        </section>
+
+        <!-- Journey Setup & Map -->
+        <section class="grid-split">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:12px;">Configure Stop Alert Journey</h2>
+            <form id="stopAlertForm">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="saMode">Alert Mode</label>
+                  <select id="saMode" class="input">
+                    <option value="destination">Destination Alert (Any Location)</option>
+                    <option value="bus_passenger">Bus Passenger Mode (Route + Stop + Live Bus)</option>
+                    <option value="blind_mode">Blind Person Stop Mode (Voice-First &amp; Large Controls)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="saLang">Voice Language</label>
+                  <select id="saLang" class="input">
+                    <option value="kn+en" selected>ಕನ್ನಡ + English (Bilingual)</option>
+                    <option value="kn">ಕನ್ನಡ (Kannada Only)</option>
+                    <option value="en">English Only</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Bus Passenger Picker -->
+              <div id="saBusPickerBox" style="display:none;" class="card" style="padding:12px; margin-bottom:14px;">
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="saRouteSelect">Select Bus Route</label>
+                    <select id="saRouteSelect" class="input"></select>
+                  </div>
+                  <div class="field">
+                    <label for="saStopSelect">Select Destination Bus Stop</label>
+                    <select id="saStopSelect" class="input"></select>
+                  </div>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="saBusSelect">Track Specific Bus on Route (Optional)</label>
+                  <select id="saBusSelect" class="input"><option value="">Any active bus on this route</option></select>
+                </div>
+              </div>
+
+              <!-- Destination Search -->
+              <div id="saDestSearchBox">
+                <div class="field">
+                  <label for="saDestSearch">Search Destination or Place</label>
+                  <div style="display:flex; gap:8px;">
+                    <input id="saDestSearch" class="input" placeholder="e.g. Majestic, Victoria Hospital, Whitefield" />
+                    <button type="button" class="btn" id="saLookupDestBtn">Search</button>
+                  </div>
+                </div>
+                <div id="saSearchResults" style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;"></div>
+              </div>
+
+              <div class="grid-3">
+                <div class="field">
+                  <label for="saDestName">Selected Destination</label>
+                  <input id="saDestName" class="input" required placeholder="Destination name" />
+                </div>
+                <div class="field">
+                  <label for="saDestLat">Dest Latitude</label>
+                  <input id="saDestLat" type="number" step="any" class="input" required />
+                </div>
+                <div class="field">
+                  <label for="saDestLng">Dest Longitude</label>
+                  <input id="saDestLng" type="number" step="any" class="input" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Alert Distance Thresholds (First alert: 500 m)</label>
+                <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+                  <label><input type="checkbox" class="sa-thresh" value="1000" /> 1 km (1000 m)</label>
+                  <label><input type="checkbox" class="sa-thresh" value="500" checked /> 500 m</label>
+                  <label><input type="checkbox" class="sa-thresh" value="100" checked /> 100 m</label>
+                  <input id="saCustomThresh" type="number" min="50" max="10000" class="input" style="width:150px;" placeholder="Custom (m)" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="saVolume">Voice Volume (<span id="saVolLabel">100</span>%)</label>
+                  <input id="saVolume" type="range" min="0" max="1" step="0.1" value="1" />
+                </div>
+                <div class="field">
+                  <label for="saRate">Speech Speed (<span id="saRateLabel">1.0</span>x)</label>
+                  <input id="saRate" type="range" min="0.6" max="1.6" step="0.1" value="1.0" />
+                </div>
+              </div>
+
+              <label style="display:flex; gap:8px; align-items:flex-start; margin-bottom:10px; font-size:0.9rem;">
+                <input type="checkbox" id="saConsentCheck" required />
+                <span>I explicitly consent to live GPS tracking during this journey to receive stop alerts. Tracking stops when I arrive or end the journey.</span>
+              </label>
+
+              <label style="display:flex; gap:8px; align-items:flex-start; margin-bottom:14px; font-size:0.9rem;">
+                <input type="checkbox" id="saSmsConsentCheck" checked />
+                <span>Trusted Contact SMS Enabled — Notify my <a href="/profile.html" style="color:var(--primary)">Trusted Contacts</a> via SMS when journey starts, approaches, and arrives (requires verified SMS provider).</span>
+              </label>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary btn-xl" id="saStartBtn" style="flex:1;">▶ Start Stop Alert Journey</button>
+                <button type="button" class="btn btn-danger btn-xl" id="saStopBtn" disabled>⏹ End Journey</button>
+              </div>
+            </form>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="card">
+              <h2 class="card-title" style="margin-bottom:10px;">Live Stop Alert Map</h2>
+              <div class="map-box" id="saMap"></div>
+              <div class="map-status-bar">
+                <span id="saMapStatus">Loading map...</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Trusted SMS &amp; Push Delivery Log</h2>
+                <button class="btn btn-sm" id="saRefreshLogsBtn">↻ Refresh</button>
+              </div>
+              <div id="saDeliveryLogs" class="muted">Delivery logs (WebSocket, Android Push, Twilio SMS) appear here during an active journey.</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/map-bridge.js"></script>
+  <script src="/assets/js/voice-engine.js"></script>
+  <script src="/assets/js/pages/stop-alerts.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — CityConnect AI</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <main class="page-content" style="max-width:580px; padding-top:36px;">
+    <a href="/index.html" class="brand" style="border:none; padding:0; justify-content:center; margin-bottom:16px;">
+      <div class="brand-badge">CC</div>
+      <div>
+        <div class="brand-title">CityConnect AI</div>
+        <div class="brand-sub">Create Your Smart City Account</div>
+      </div>
+    </a>
+
+    <section class="card">
+      <h1 class="card-title" style="font-size:1.4rem; margin-bottom:6px;">Register</h1>
+      <p class="muted" style="margin-top:0;">Choose your role. Driver accounts require administrator verification before broadcasting live GPS or accepting emergencies.</p>
+
+      <div id="authError" class="alert alert-danger" style="display:none; margin-bottom:14px;"></div>
+
+      <form id="registerForm">
+        <div class="grid-2">
+          <div class="field">
+            <label for="regName">Full Name</label>
+            <input id="regName" type="text" class="input" required minlength="2" placeholder="Asha Rao" />
+          </div>
+          <div class="field">
+            <label for="regPhone">Phone Number</label>
+            <input id="regPhone" type="tel" class="input" placeholder="+91 98XXXXXXXX" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="regEmail">Email Address</label>
+          <input id="regEmail" type="email" class="input" required placeholder="you@example.com" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="regRole">Account Role</label>
+            <select id="regRole" class="input">
+              <option value="passenger">Passenger / Citizen</option>
+              <option value="visually_impaired">Visually Impaired User (Voice &amp; A11y)</option>
+              <option value="bus_driver">Bus Driver</option>
+              <option value="ambulance_driver">Ambulance Driver</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="regLang">Preferred Language</label>
+            <select id="regLang" class="input">
+              <option value="en">English</option>
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            </select>
+          </div>
+        </div>
+        <div id="driverFields" style="display:none;" class="grid-2">
+          <div class="field">
+            <label for="regLicense">Driving License Number *</label>
+            <input id="regLicense" type="text" class="input" placeholder="DL-KA01-XXXX" />
+          </div>
+          <div class="field">
+            <label for="regBadge">Driver / EMS Badge ID</label>
+            <input id="regBadge" type="text" class="input" placeholder="Optional badge ID" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="regPassword">Password (min 8 characters)</label>
+          <input id="regPassword" type="password" class="input" required minlength="8" placeholder="At least 8 characters" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="regBtn">Create Account</button>
+      </form>
+
+      <p class="muted" style="margin-top:16px; text-align:center;">
+        Already registered? <a href="/login.html" style="color:var(--primary); font-weight:700;">Sign in</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/pages/auth.js"></script>
+</body>
+</html>

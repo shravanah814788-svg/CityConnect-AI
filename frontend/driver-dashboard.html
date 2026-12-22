@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driver Dashboard — CityConnect AI</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="ccSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="ccTopbar"></header>
+      <main class="page-content">
+        <div id="driverAuthWarning" class="alert alert-warning" style="display:none;"></div>
+
+        <section class="card" id="driverControlsCard">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="driverHeaderTitle">Driver Operations Console</h2>
+              <span class="muted" id="driverVerificationStatus">Checking verification...</span>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-success" id="startDriverGpsBtn">📡 Start Opt-In GPS Sharing</button>
+              <button class="btn btn-danger" id="stopDriverGpsBtn" disabled>⏹ Stop GPS Sharing</button>
+            </div>
+          </div>
+          <div class="alert" id="driverConsentBox">
+            <strong>Opt-In Location Policy:</strong> Your device GPS is only transmitted while an active tracking session is running and visibly shown in the top banner.
+            <div id="driverLastCoords" class="muted" style="margin-top:6px;">No GPS transmitted yet.</div>
+          </div>
+        </section>
+
+        <!-- Bus Driver Section -->
+        <section id="busDriverPanel" style="display:none;" class="grid-2">
+          <div class="card">
+            <h2 class="card-title">Assigned Bus &amp; Status</h2>
+            <div id="assignedBusDetails" class="muted" style="margin-top:10px;">Loading...</div>
+            <form id="busStatusForm" style="margin-top:16px;">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="drvBusOpStatus">Operating Status</label>
+                  <select id="drvBusOpStatus" class="input">
+                    <option value="active">Active (In Service)</option>
+                    <option value="idle">Idle</option>
+                    <option value="maintenance">Maintenance</option>
+                    <option value="offline">Offline</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="drvBusAvail">Seat Availability</label>
+                  <select id="drvBusAvail" class="input">
+                    <option value="available">Available</option>
+                    <option value="crowded">Crowded</option>
+                    <option value="full">Full</option>
+                    <option value="out_of_service">Out of Service</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Update Bus Status</button>
+            </form>
+          </div>
+          <div class="card">
+            <h2 class="card-title">Assigned Route &amp; Stops</h2>
+            <div id="assignedRouteStops" class="muted" style="margin-top:10px;">No route assigned.</div>
+          </div>
+        </section>
+
+        <!-- Ambulance Driver Section -->
+        <section id="ambDriverPanel" style="display:none;" class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Assigned Ambulance</h2>
+              <button class="btn btn-sm" id="refreshAmbQueueBtn">↻ Refresh Queue</button>
+            </div>
+            <div id="assignedAmbDetails" class="muted">Loading...</div>
+          </div>
+          <div class="card">
+            <h2 class="card-title">Authorized Emergency Requests</h2>
+            <div id="ambDriverRequestsList" style="display:flex; flex-direction:column; gap:12px;"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/pages/driver-dashboard.js"></script>
+</body>
+</html>

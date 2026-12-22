@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nearby Hospitals &amp; Places — CityConnect AI</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="ccSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="ccTopbar"></header>
+      <main class="page-content">
+        <section class="card">
+          <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:end;">
+            <div class="field" style="margin:0; min-width:200px; flex:1;">
+              <label for="placeCategorySelect">Category</label>
+              <select id="placeCategorySelect" class="input">
+                <option value="hospital">Hospitals (Nearby API + Verified DB)</option>
+                <option value="bus_stop">Bus Stops</option>
+                <option value="railway_station">Railway Stations</option>
+                <option value="police">Police Stations</option>
+                <option value="fire_station">Fire Stations</option>
+                <option value="all">All City Categories</option>
+              </select>
+            </div>
+            <div class="field" style="margin:0; min-width:220px; flex:1;">
+              <label for="placeSearchInput">Filter by Name or Address</label>
+              <input id="placeSearchInput" class="input" placeholder="Search places..." />
+            </div>
+            <button class="btn btn-primary" id="findNearbyBtn">📍 Find Near My GPS</button>
+          </div>
+          <div id="placesNotice" class="muted" style="margin-top:10px;"></div>
+        </section>
+
+        <section class="grid-split">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:12px;">Interactive Map</h2>
+            <div class="map-box" id="hospitalsMap"></div>
+            <div class="map-status-bar">
+              <span id="hospitalsMapStatus">Initializing...</span>
+            </div>
+          </div>
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:12px;">Verified Results</h2>
+            <div id="placesResults" style="display:flex; flex-direction:column; gap:10px; max-height:440px; overflow-y:auto;"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/map-bridge.js"></script>
+  <script src="/assets/js/pages/nearby-hospitals.js"></script>
+</body>
+</html>

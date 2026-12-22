@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — CityConnect AI</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <main class="page-content" style="max-width:520px; padding-top:48px;">
+    <a href="/index.html" class="brand" style="border:none; padding:0; justify-content:center; margin-bottom:20px;">
+      <div class="brand-badge">CC</div>
+      <div>
+        <div class="brand-title">CityConnect AI</div>
+        <div class="brand-sub">Your Smart City. Your AI Assistant.</div>
+      </div>
+    </a>
+
+    <section class="card">
+      <h1 class="card-title" style="font-size:1.4rem; margin-bottom:6px;">Sign in to CityConnect AI</h1>
+      <p class="muted" style="margin-top:0;">Access passenger tracking, emergency SOS, blind voice navigation, driver GPS broadcast, or admin console.</p>
+
+      <div id="authError" class="alert alert-danger" style="display:none; margin-bottom:14px;"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" class="input" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" class="input" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="loginBtn">Sign In</button>
+      </form>
+
+      <p class="muted" style="margin-top:16px; text-align:center;">
+        New citizen or driver? <a href="/register.html" style="color:var(--primary); font-weight:700;">Create an account</a>
+      </p>
+      <div class="alert" style="margin-top:14px; font-size:0.84rem;">
+        <strong>Local testing tip:</strong> Run <code>python -m backend.seed</code> to initialize sample verified test accounts (see <code>README.md</code>).
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/pages/auth.js"></script>
+</body>
+</html>

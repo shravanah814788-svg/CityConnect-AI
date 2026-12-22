@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart City Dashboard — CityConnect AI</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="ccSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="ccTopbar"></header>
+      <main class="page-content">
+        <section class="card" style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+          <div>
+            <h2 class="card-title" id="welcomeTitle" style="font-size:1.35rem;">Welcome to CityConnect AI</h2>
+            <p class="muted" style="margin:4px 0 0;">Live Smart Mobility, Verified Ambulance Dispatch, Blind Voice Navigation &amp; Gemini City Assistant.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <span class="badge" id="gpsStatusBadge">GPS Not Shared</span>
+            <button class="btn btn-primary btn-sm" id="detectGpsBtn">📍 Detect My GPS</button>
+            <a href="/emergency-sos.html" class="btn btn-danger btn-sm">🚨 Emergency SOS</a>
+          </div>
+        </section>
+
+        <section class="grid-4">
+          <a href="/bus-tracking.html" class="stat-card">
+            <span class="muted">Live GPS Buses</span>
+            <span class="stat-value" id="statLiveBuses">0</span>
+            <span class="muted">Authorized driver telemetry</span>
+          </a>
+          <a href="/ambulance-tracking.html" class="stat-card">
+            <span class="muted">Verified Ambulances Ready</span>
+            <span class="stat-value" id="statAmbReady">0</span>
+            <span class="muted">Driver-confirmed dispatch only</span>
+          </a>
+          <a href="/nearby-hospitals.html" class="stat-card">
+            <span class="muted">Verified Hospitals &amp; Stops</span>
+            <span class="stat-value" id="statPlaces">0</span>
+            <span class="muted">Real map &amp; Places lookup</span>
+          </a>
+          <a href="/blind-assistance.html" class="stat-card">
+            <span class="muted">Accessibility Mode</span>
+            <span class="stat-value" style="font-size:1.35rem;">Voice &amp; A11y</span>
+            <span class="muted">English &amp; ಕನ್ನಡ walking guidance</span>
+          </a>
+        </section>
+
+        <section class="grid-split">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Live City Map</h2>
+              <div style="display:flex; gap:8px;">
+                <a href="/bus-tracking.html" class="btn btn-sm">🚌 Buses</a>
+                <a href="/nearby-hospitals.html" class="btn btn-sm">🏥 Hospitals</a>
+              </div>
+            </div>
+            <div class="map-box" id="dashMap"></div>
+            <div class="map-status-bar">
+              <span id="dashMapStatus">Initializing map...</span>
+              <span id="dashGpsCoords">GPS: Waiting for permission</span>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Quick AI City Assistant</h2>
+                <a href="/chatbot.html" class="btn btn-sm">Full Chat →</a>
+              </div>
+              <p class="muted" style="margin-top:0;">Ask about nearby bus stops, hospitals, emergency help, or government portals.</p>
+              <form id="quickChatForm" style="display:flex; gap:8px;">
+                <input id="quickChatInput" class="input" placeholder="e.g. Where is the nearest hospital?" required />
+                <button class="btn btn-primary" type="submit">Ask</button>
+              </form>
+              <div id="quickChatAnswer" class="alert" style="display:none; margin-top:12px; white-space:pre-wrap;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Notifications &amp; Recent Chats</h2>
+                <a href="/profile.html" class="btn btn-sm">View All</a>
+              </div>
+              <div id="dashNotifications" class="muted">Sign in to receive real-time bus approach &amp; emergency dispatch notifications.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-3">
+          <div class="card">
+            <h3 class="card-title">🚌 Nearby Bus Stops</h3>
+            <div id="dashNearbyStops" class="muted" style="margin-top:10px;">Click "Detect My GPS" to calculate real walking distances to nearby bus stops.</div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">🏥 Nearby Hospitals</h3>
+            <div id="dashNearbyHospitals" class="muted" style="margin-top:10px;">Click "Detect My GPS" to find nearest verified hospitals.</div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">🏛️ Citizen Quick Services</h3>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+              <a href="/blind-assistance.html" class="btn btn-warning btn-sm">🦯 Open Blind Voice Assistant</a>
+              <a href="/voice-navigation.html" class="btn btn-sm">🎙️ Turn-by-Turn Voice Navigation</a>
+              <a href="/services.html" class="btn btn-sm">🏛️ Government Service Portals</a>
+              <a href="/reports.html" class="btn btn-sm">📝 Report a Civic Problem</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/map-bridge.js"></script>
+  <script src="/assets/js/pages/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Bus Tracking — CityConnect AI</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="ccSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="ccTopbar"></header>
+      <main class="page-content">
+        <div class="alert">
+          <strong>Real GPS Telemetry Policy:</strong> Bus markers appear on the map only when an authorized driver device is actively sharing live GPS. Inactive buses clearly display <em>GPS Offline</em> instead of simulated movement.
+        </div>
+
+        <section class="card">
+          <form id="busSearchForm" class="grid-4" style="align-items:end;">
+            <div class="field" style="margin:0;">
+              <label for="busNumberInput">Bus / Route Number</label>
+              <input id="busNumberInput" class="input" placeholder="e.g. 335-E or KA-01" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="sourceInput">Source / Origin Stop</label>
+              <input id="sourceInput" class="input" placeholder="e.g. Majestic" />
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="destInput">Destination Stop</label>
+              <input id="destInput" class="input" placeholder="e.g. Whitefield" />
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="submit" class="btn btn-primary" style="flex:1;">Search Buses</button>
+              <button type="button" class="btn" id="busGpsBtn" title="Find nearby buses & stops using GPS">📍 GPS</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="grid-split">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Live Buses &amp; Stops Map</h2>
+              <label style="font-size:0.85rem; display:flex; align-items:center; gap:6px;">
+                <input type="checkbox" id="onlyActiveGpsCheck" /> Only active GPS buses
+              </label>
+            </div>
+            <div class="map-box" id="busMap"></div>
+            <div class="map-status-bar">
+              <span id="busMapStatus">Loading map...</span>
+              <span id="busUserGpsLabel">GPS not detected</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Fleet Status &amp; ETA</h2>
+              <span class="badge" id="busCountBadge">0 buses</span>
+            </div>
+            <div id="busList" style="display:flex; flex-direction:column; gap:10px; max-height:440px; overflow-y:auto;"></div>
+          </div>
+        </section>
+
+        <section class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Available Bus Routes &amp; Stops</h2>
+            </div>
+            <div id="routesList" style="display:flex; flex-direction:column; gap:12px;"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Saved Favourite Routes &amp; Approach Alerts</h2>
+              <a href="/stop-alerts.html" class="btn btn-sm btn-primary">🔔 Person Stop Alerts</a>
+            </div>
+            <div id="favouritesList" class="muted">Sign in to save favourite routes and receive real-time approaching-bus alerts.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/map-bridge.js"></script>
+  <script src="/assets/js/pages/bus-tracking.js"></script>
+</body>
+</html>

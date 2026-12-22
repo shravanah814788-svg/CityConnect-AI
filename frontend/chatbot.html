@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI City Assistant — CityConnect AI</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="ccSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="ccTopbar"></header>
+      <main class="page-content">
+        <section class="chat-layout">
+          <aside class="card" style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h2 class="card-title">Conversations</h2>
+              <button class="btn btn-sm btn-primary" id="newChatBtn">+ New</button>
+            </div>
+            <div id="chatSessionsList" style="display:flex; flex-direction:column; gap:6px; overflow-y:auto; max-height:460px;"></div>
+          </aside>
+
+          <section class="card" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card-header" style="margin-bottom:0;">
+              <div>
+                <h2 class="card-title">CityConnect AI Assistant (English &amp; ಕನ್ನಡ)</h2>
+                <span class="muted" id="chatAiStatus">Grounded in real city routes, hospitals, ambulances &amp; verified services</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-sm" id="chatGpsBtn">📍 Attach GPS</button>
+                <button class="btn btn-sm btn-danger" id="clearChatBtn">Clear Chat</button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;" id="suggestedQuestions">
+              <button class="btn btn-sm" data-q="Where is the nearest hospital?">🏥 Nearest hospital?</button>
+              <button class="btn btn-sm" data-q="Which bus routes go from Majestic?">🚌 Buses from Majestic?</button>
+              <button class="btn btn-sm" data-q="How do I request an ambulance safely?">🚑 Ambulance help</button>
+              <button class="btn btn-sm" data-q="ಹತ್ತಿರದ ಬಸ್ ನಿಲ್ದಾಣ ಎಲ್ಲಿದೆ?">🌐 ಹತ್ತಿರದ ಬಸ್ ನಿಲ್ದಾಣ?</button>
+              <button class="btn btn-sm" data-q="How do I apply for a birth certificate?">🏛️ Birth certificate</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages" aria-live="polite">
+              <div class="bubble bubble-ai">Hello! I am CityConnect AI. Ask me about nearby hospitals, bus routes, emergency assistance, blind navigation, or verified government portals in English or Kannada.</div>
+            </div>
+
+            <form id="chatForm" style="display:flex; gap:10px; align-items:center;">
+              <button type="button" class="btn" id="chatVoiceInBtn" title="Speak message">🎙️</button>
+              <input id="chatInput" class="input" placeholder="Ask CityConnect AI in English, ಕನ್ನಡ, or Kanglish..." required />
+              <button type="submit" class="btn btn-primary" id="chatSendBtn">Send</button>
+            </form>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/map-bridge.js"></script>
+  <script src="/assets/js/voice-engine.js"></script>
+  <script src="/assets/js/pages/chatbot.js"></script>
+</body>
+</html>

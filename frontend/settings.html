@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings &amp; Accessibility — CityConnect AI</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="ccSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="ccTopbar"></header>
+      <main class="page-content">
+        <section class="grid-2">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:12px;">Appearance, Language &amp; Accessibility</h2>
+            <form id="settingsForm">
+              <div class="grid-2">
+                <div class="field">
+                  <label for="setTheme">Theme</label>
+                  <select id="setTheme" class="input">
+                    <option value="dark">Dark Navy &amp; Glassmorphism</option>
+                    <option value="light">Light Clean Mode</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="setLang">Language</label>
+                  <select id="setLang" class="input">
+                    <option value="en">English</option>
+                    <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="setVoiceRate">Voice Speech Rate (<span id="voiceRateLabel">1.0</span>x)</label>
+                <input id="setVoiceRate" type="range" min="0.6" max="1.6" step="0.1" value="1.0" />
+              </div>
+              <label style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+                <input type="checkbox" id="setHighContrast" /> High Contrast Mode (Accessible Yellow/Black)
+              </label>
+              <label style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+                <input type="checkbox" id="setLargeText" /> Large Text Mode (Blind / Low-Vision Friendly)
+              </label>
+              <label style="display:flex; gap:10px; align-items:center; margin-bottom:16px;">
+                <input type="checkbox" id="setBusAlerts" checked /> Notify me when a saved-route bus approaches my stop
+              </label>
+              <button type="submit" class="btn btn-primary">Save Settings</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:12px;">Opt-In Location Sessions &amp; Privacy</h2>
+            <p class="muted">You have full visibility and control over all location-sharing sessions. Active sessions can be stopped immediately.</p>
+            <div id="mySessionsList" class="muted">Sign in to view your location-sharing session history.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/pages/settings.js"></script>
+</body>
+</html>

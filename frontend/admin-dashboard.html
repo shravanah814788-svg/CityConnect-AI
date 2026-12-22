@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — CityConnect AI</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="ccSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="ccTopbar"></header>
+      <main class="page-content">
+        <div id="adminAccessWarning" class="alert alert-danger" style="display:none;"></div>
+
+        <div id="adminMainWrap">
+          <section class="grid-4" id="adminStatsGrid"></section>
+
+          <section class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Active Emergency Requests &amp; Dispatch</h2>
+                <button class="btn btn-sm" id="adminRefreshBtn">↻ Refresh</button>
+              </div>
+              <div id="adminEmergenciesList" style="display:flex; flex-direction:column; gap:10px; max-height:380px; overflow-y:auto;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Drivers Verification &amp; Fleet Status</h2>
+              </div>
+              <div id="adminDriversList" style="display:flex; flex-direction:column; gap:10px; max-height:380px; overflow-y:auto;"></div>
+            </div>
+          </section>
+
+          <section class="grid-2">
+            <div class="card">
+              <h2 class="card-title" style="margin-bottom:12px;">Add Bus</h2>
+              <form id="adminAddBusForm" class="grid-2">
+                <div class="field"><label>Bus Number</label><input id="admBusNum" class="input" required placeholder="KA-01-F-9901" /></div>
+                <div class="field"><label>Registration</label><input id="admBusReg" class="input" required placeholder="KA01F9901" /></div>
+                <div class="field"><label>Route ID (optional)</label><input id="admBusRouteId" type="number" class="input" placeholder="1" /></div>
+                <div class="field"><label>Driver ID (optional)</label><input id="admBusDriverId" type="number" class="input" placeholder="1" /></div>
+                <button type="submit" class="btn btn-primary" style="grid-column:span 2;">Add Bus</button>
+              </form>
+              <div id="adminBusesTable" class="table-wrap" style="margin-top:14px;"></div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title" style="margin-bottom:12px;">Register Verified Ambulance</h2>
+              <form id="adminAddAmbForm" class="grid-2">
+                <div class="field"><label>Vehicle Number</label><input id="admAmbNum" class="input" required placeholder="KA-01-G-1089" /></div>
+                <div class="field"><label>Provider Name</label><input id="admAmbProv" class="input" required placeholder="City EMS Unit" /></div>
+                <div class="field"><label>Type</label>
+                  <select id="admAmbType" class="input"><option value="ALS">ALS</option><option value="BLS">BLS</option><option value="ICU">ICU</option></select>
+                </div>
+                <div class="field"><label>Driver ID (optional)</label><input id="admAmbDriverId" type="number" class="input" placeholder="2" /></div>
+                <button type="submit" class="btn btn-primary" style="grid-column:span 2;">Register Ambulance</button>
+              </form>
+              <div id="adminAmbsTable" class="table-wrap" style="margin-top:14px;"></div>
+            </div>
+          </section>
+
+          <section class="grid-2">
+            <div class="card">
+              <h2 class="card-title" style="margin-bottom:12px;">Civic Reports Management</h2>
+              <div id="adminReportsList" style="max-height:340px; overflow-y:auto;"></div>
+            </div>
+            <div class="card">
+              <h2 class="card-title" style="margin-bottom:12px;">Users &amp; Security Audit Logs</h2>
+              <div id="adminUsersList" style="max-height:180px; overflow-y:auto; margin-bottom:12px;"></div>
+              <h3 class="card-title" style="font-size:0.95rem; margin-bottom:8px;">Recent Audit Logs</h3>
+              <div id="adminAuditList" class="muted" style="max-height:150px; overflow-y:auto; font-size:0.82rem;"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/pages/admin-dashboard.js"></script>
+</body>
+</html>
